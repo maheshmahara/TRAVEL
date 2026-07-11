@@ -1,0 +1,83 @@
+<%- include('partials/top', { pageTitle: 'Dashboard', active: 'dashboard' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Manage your travel stories, photos and subscribers.</p>
+  </div>
+  <a href="/admin/places/new" class="btn btn-primary">➕ Add new place</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><strong><%= stats.places %></strong><span>Places</span></div>
+  <div class="stat"><strong><%= stats.photos %></strong><span>Photos</span></div>
+  <div class="stat"><strong><%= stats.subscribers %></strong><span>Subscribers</span></div>
+</div>
+
+<div class="panel">
+  <h2>All places</h2>
+  <% if (places.length === 0) { %>
+    <p style="color:var(--muted);">No places yet. Add your first travel story!</p>
+  <% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>Cover</th>
+        <th>Title</th>
+        <th>Location</th>
+        <th>Photos</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% places.forEach(function(p) { %>
+        <tr>
+          <td>
+            <% if (p.cover_image) { %><img class="thumb" src="<%= p.cover_image %>" alt=""><% } else { %><div class="thumb"></div><% } %>
+          </td>
+          <td>
+            <strong><%= p.title %></strong><br>
+            <a href="/place/<%= p.slug %>" target="_blank" style="font-size:0.78rem; color:var(--terracotta); font-weight:600;">/place/<%= p.slug %></a>
+          </td>
+          <td><%= p.location %></td>
+          <td><%= p.photo_count %></td>
+          <td>
+            <span class="badge <%= p.published ? 'on' : 'off' %>"><%= p.published ? 'Published' : 'Draft' %></span>
+            <% if (p.featured) { %><span class="badge gold">★ Featured</span><% } %>
+          </td>
+          <td>
+            <div class="row-actions">
+              <a class="btn btn-outline btn-sm" href="/admin/places/<%= p.id %>/edit">Edit</a>
+              <a class="btn btn-outline btn-sm" href="/admin/places/<%= p.id %>/photos">Photos</a>
+              <form method="POST" action="/admin/places/<%= p.id %>/delete"
+                    onsubmit="return confirm('Delete this place and all its photos?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>Change password</h2>
+  <form method="POST" action="/admin/password" class="form-grid">
+    <div class="field">
+      <label for="current_password">Current password</label>
+      <input type="password" id="current_password" name="current_password" required autocomplete="current-password">
+    </div>
+    <div class="field">
+      <label for="new_password">New password <span class="hint">(minimum 8 characters)</span></label>
+      <input type="password" id="new_password" name="new_password" required minlength="8" autocomplete="new-password">
+    </div>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Update password</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

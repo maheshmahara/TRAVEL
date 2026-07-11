@@ -1,0 +1,105 @@
+<%- include('partials/header', { pageTitle: place.title, metaDescription: place.excerpt }) %>
+<main>
+  <section class="place-hero" style="background-image:url('<%= place.cover_image %>');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker"><%= place.category %></div>
+        <h1><%= place.title %></h1>
+        <div class="place-meta">
+          <span>📍 <%= place.location %></span>
+          <% if (place.best_season) { %><span>🗓 <%= place.best_season %></span><% } %>
+          <% if (place.travel_type) { %><span>🧭 <%= place.travel_type %></span><% } %>
+          <span>⏱ <%= place.read_time %></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/#stories">Stories</a> / <%= place.title %></div>
+      <div class="story-grid">
+        <div class="story-body">
+          <span class="eyebrow">The story</span>
+          <% place.story.split(/\n\s*\n/).forEach(function(para) { if (para.trim()) { %>
+            <p><%= para.trim() %></p>
+          <% } }); %>
+        </div>
+        <div>
+          <div class="detail-list" style="grid-template-columns:1fr;">
+            <div class="detail"><span>Location</span><strong><%= place.location %></strong></div>
+            <div class="detail"><span>Category</span><strong><%= place.category %></strong></div>
+            <% if (place.best_season) { %>
+              <div class="detail"><span>Best season</span><strong><%= place.best_season %></strong></div>
+            <% } %>
+            <% if (place.travel_type) { %>
+              <div class="detail"><span>Travel type</span><strong><%= place.travel_type %></strong></div>
+            <% } %>
+          </div>
+          <% if (place.map_url) { %>
+            <a class="btn btn-primary" href="<%= place.map_url %>" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (photos.length) { %>
+  <section class="section alt" id="gallery">
+    <div class="container">
+      <span class="eyebrow">Photo journal</span>
+      <h2>Photos from this journey</h2>
+      <div class="gallery <%= photos.length < 4 ? 'compact' : '' %>">
+        <% photos.forEach(function(photo) { %>
+          <figure>
+            <img src="<%= photo.url %>" alt="<%= photo.caption || place.title %>">
+            <% if (photo.caption) { %><figcaption><%= photo.caption %></figcaption><% } %>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (embedUrl) { %>
+  <section class="section" id="video">
+    <div class="container">
+      <span class="eyebrow">Travel film</span>
+      <h2>Watch this journey</h2>
+      <div class="embed">
+        <iframe src="<%= embedUrl %>" title="<%= place.title %> — travel video"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (morePlaces.length) { %>
+  <section class="section alt">
+    <div class="container">
+      <span class="eyebrow">Keep exploring</span>
+      <h2>More journeys</h2>
+      <div class="cards">
+        <% morePlaces.forEach(function(p) { %>
+          <article class="card">
+            <a href="/place/<%= p.slug %>">
+              <div class="card-image">
+                <% if (p.cover_image) { %><img src="<%= p.cover_image %>" alt="<%= p.title %>"><% } %>
+                <span class="tag"><%= p.category %></span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><%= p.location %> • <%= p.read_time %></div>
+                <h3><%= p.title %></h3>
+                <p><%= p.excerpt %></p>
+                <div class="card-footer"><span>Read story</span><span>→</span></div>
+              </div>
+            </a>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+<%- include('partials/footer') %>

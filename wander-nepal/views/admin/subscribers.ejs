@@ -1,0 +1,43 @@
+<%- include('partials/top', { pageTitle: 'Subscribers', active: 'subscribers' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Newsletter subscribers</h1>
+    <p><%= subscribers.length %> subscriber(s)</p>
+  </div>
+  <a href="/admin/subscribers.csv" class="btn btn-primary">⬇ Export CSV</a>
+</div>
+
+<div class="panel">
+  <% if (subscribers.length === 0) { %>
+    <p style="color:var(--muted);">No subscribers yet. The subscribe form on the homepage saves emails here.</p>
+  <% } else { %>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Email</th>
+        <th>Subscribed</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% subscribers.forEach(function(s, i) { %>
+        <tr>
+          <td><%= i + 1 %></td>
+          <td><strong><%= s.email %></strong></td>
+          <td><%= s.created_at %> UTC</td>
+          <td>
+            <form method="POST" action="/admin/subscribers/<%= s.id %>/delete"
+                  onsubmit="return confirm('Remove this subscriber?');">
+              <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<%- include('partials/bottom') %>

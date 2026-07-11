@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'A travel diary of photos, stories, maps and videos from Nepal and beyond.' %>" />
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — Wander Nepal' : 'Wander Nepal — Travel Stories & Visual Diaries' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% if (flash) { %>
+  <div class="flash <%= flash.type %>" id="flashMsg"><%= flash.text %></div>
+<% } %>
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <strong>Wander Nepal</strong>
+        <span>Travel Diaries</span>
+      </div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/#stories">Stories</a>
+      <a href="/#featured">Featured Place</a>
+      <a href="/#gallery">Gallery</a>
+      <a href="/#videos">Videos</a>
+      <a href="/#contact">Contact</a>
+      <% if (isAdmin) { %>
+        <a href="/admin" class="btn btn-primary">Dashboard</a>
+      <% } else { %>
+        <a href="/#stories" class="btn btn-primary">Explore Places</a>
+      <% } %>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>

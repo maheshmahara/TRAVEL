@@ -1,0 +1,113 @@
+<%- include('partials/top', { pageTitle: place ? 'Edit place' : 'Add place', active: place ? 'dashboard' : 'new' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1><%= place ? 'Edit place' : 'Add a new place' %></h1>
+    <p><%= place ? place.title : 'Fill in the details of your journey. You can add photos in the next step.' %></p>
+  </div>
+  <a href="/admin" class="btn btn-outline">← Back</a>
+</div>
+
+<div class="panel">
+  <form method="POST"
+        action="<%= place ? `/admin/places/${place.id}/edit` : '/admin/places/new' %>"
+        enctype="multipart/form-data" class="form-grid">
+
+    <div class="field full">
+      <label for="title">Title *</label>
+      <input type="text" id="title" name="title" required maxlength="120"
+             value="<%= place ? place.title : '' %>" placeholder="e.g. Rani Mahal, where history meets the river">
+    </div>
+
+    <div class="field">
+      <label for="location">Location *</label>
+      <input type="text" id="location" name="location" required maxlength="80"
+             value="<%= place ? place.location : '' %>" placeholder="e.g. Palpa, Nepal">
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <% ['Mountain','Heritage','Culture','Nature','City','Adventure','Road Trip','Travel'].forEach(function(c) { %>
+          <option value="<%= c %>" <%= place && place.category === c ? 'selected' : '' %>><%= c %></option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="read_time">Read time</label>
+      <input type="text" id="read_time" name="read_time" maxlength="30"
+             value="<%= place ? place.read_time : '5 min read' %>">
+    </div>
+
+    <div class="field">
+      <label for="best_season">Best season</label>
+      <input type="text" id="best_season" name="best_season" maxlength="60"
+             value="<%= place ? place.best_season : '' %>" placeholder="e.g. October to April">
+    </div>
+
+    <div class="field">
+      <label for="travel_type">Travel type</label>
+      <input type="text" id="travel_type" name="travel_type" maxlength="60"
+             value="<%= place ? place.travel_type : '' %>" placeholder="e.g. History & Road Trip">
+    </div>
+
+    <div class="field">
+      <label for="map_url">Google Maps link</label>
+      <input type="url" id="map_url" name="map_url"
+             value="<%= place ? place.map_url : '' %>" placeholder="https://maps.google.com/?q=...">
+    </div>
+
+    <div class="field full">
+      <label for="youtube_url">YouTube video link <span class="hint">(watch, youtu.be or shorts URL — the site embeds it automatically)</span></label>
+      <input type="url" id="youtube_url" name="youtube_url"
+             value="<%= place ? place.youtube_url : '' %>" placeholder="https://www.youtube.com/watch?v=...">
+    </div>
+
+    <div class="field full">
+      <label for="excerpt">Short excerpt <span class="hint">(shown on cards, 1–2 sentences)</span></label>
+      <input type="text" id="excerpt" name="excerpt" maxlength="200"
+             value="<%= place ? place.excerpt : '' %>">
+    </div>
+
+    <div class="field full">
+      <label for="story">Full story <span class="hint">(separate paragraphs with a blank line)</span></label>
+      <textarea id="story" name="story"><%= place ? place.story : '' %></textarea>
+    </div>
+
+    <div class="field">
+      <label for="cover_upload">Upload cover image <span class="hint">(jpg / png / webp, max 10 MB)</span></label>
+      <input type="file" id="cover_upload" name="cover_upload" accept="image/*">
+    </div>
+
+    <div class="field">
+      <label for="cover_image">…or cover image URL</label>
+      <input type="url" id="cover_image" name="cover_image"
+             value="<%= place ? place.cover_image : '' %>" placeholder="https://...">
+    </div>
+
+    <div class="field">
+      <label class="checkline">
+        <input type="checkbox" name="published" value="1" <%= !place || place.published ? 'checked' : '' %>>
+        Published (visible on the website)
+      </label>
+    </div>
+
+    <div class="field">
+      <label class="checkline">
+        <input type="checkbox" name="featured" value="1" <%= place && place.featured ? 'checked' : '' %>>
+        ★ Featured place (shown in the homepage spotlight)
+      </label>
+    </div>
+
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary"><%= place ? 'Save changes' : 'Create place' %></button>
+      <% if (place) { %>
+        <a href="/admin/places/<%= place.id %>/photos" class="btn btn-outline">Manage photos</a>
+        <a href="/place/<%= place.slug %>" target="_blank" class="btn btn-outline">Preview page</a>
+      <% } %>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

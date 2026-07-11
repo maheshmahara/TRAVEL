@@ -1,0 +1,167 @@
+<%- include('partials/header') %>
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker">A visual journal of people, places and journeys</div>
+        <h1>Stories worth travelling for.</h1>
+        <p>
+          Discover remarkable places through real photographs, personal experiences,
+          practical travel notes and cinematic YouTube stories.
+        </p>
+        <div class="hero-actions">
+          <a href="#stories" class="btn btn-primary">Explore latest stories</a>
+          <a href="#videos" class="btn btn-light">Watch travel video</a>
+        </div>
+      </div>
+      <% if (featured) { %>
+        <div class="hero-note">Featured journey • <%= featured.location %></div>
+      <% } %>
+    </div>
+  </section>
+
+  <div class="feature-strip">
+    <div class="container">
+      <div class="feature-panel">
+        <div class="feature-item">
+          <div class="feature-icon">📍</div>
+          <div><strong>Real Places</strong><span>Routes, maps and local context</span></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📷</div>
+          <div><strong>Photo Stories</strong><span>Captions and visual memories</span></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">▶</div>
+          <div><strong>YouTube Videos</strong><span>Watch each journey unfold</span></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✍</div>
+          <div><strong>Travel Notes</strong><span>Tips, costs and personal experiences</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="stories">
+    <div class="container">
+      <span class="eyebrow">Latest travel stories</span>
+      <h2>Explore places through stories</h2>
+      <p class="section-intro">
+        Every destination combines photography, personal storytelling, local details,
+        practical information and a related video.
+      </p>
+      <div class="cards">
+        <% places.forEach(function(place) { %>
+          <article class="card">
+            <a href="/place/<%= place.slug %>">
+              <div class="card-image">
+                <% if (place.cover_image) { %>
+                  <img src="<%= place.cover_image %>" alt="<%= place.title %>">
+                <% } %>
+                <span class="tag"><%= place.category %></span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><%= place.location %> • <%= place.read_time %></div>
+                <h3><%= place.title %></h3>
+                <p><%= place.excerpt %></p>
+                <div class="card-footer">
+                  <span>Read story</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        <% }); %>
+        <% if (places.length === 0) { %>
+          <p class="section-intro">No stories yet — check back soon!</p>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <% if (featured) { %>
+  <section class="section alt" id="featured">
+    <div class="container story-grid">
+      <div class="story-photo">
+        <% if (featured.cover_image) { %>
+          <img src="<%= featured.cover_image %>" alt="<%= featured.title %>">
+        <% } %>
+        <div class="story-badge">
+          <strong><%= featuredPhotoCount %></strong>
+          photos from this journey
+        </div>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Featured place</span>
+        <h2><%= featured.title %></h2>
+        <p><%= featured.excerpt %></p>
+        <div class="detail-list">
+          <div class="detail"><span>Location</span><strong><%= featured.location %></strong></div>
+          <div class="detail"><span>Best season</span><strong><%= featured.best_season || '—' %></strong></div>
+          <div class="detail"><span>Travel type</span><strong><%= featured.travel_type || featured.category %></strong></div>
+          <div class="detail"><span>Video</span><strong><%= featured.youtube_url ? 'Travel film available' : 'Coming soon' %></strong></div>
+        </div>
+        <a class="btn btn-primary" href="/place/<%= featured.slug %>">View full photo story</a>
+        <% if (featured.map_url) { %>
+          <a class="btn btn-outline" href="<%= featured.map_url %>" target="_blank" rel="noopener">Open map</a>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <span class="eyebrow">Photo journal</span>
+      <h2>A gallery with meaningful captions</h2>
+      <p class="section-intro">
+        Each photograph carries a short story, context or memory so the gallery becomes
+        more than a collection of images.
+      </p>
+      <div class="gallery">
+        <% galleryPhotos.forEach(function(photo) { %>
+          <figure>
+            <img src="<%= photo.url %>" alt="<%= photo.caption || photo.place_title %>">
+            <% if (photo.caption) { %><figcaption><%= photo.caption %></figcaption><% } %>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <% if (featured && featured.youtube_url) { %>
+  <section class="section alt" id="videos">
+    <div class="container">
+      <div class="video-wrap">
+        <div class="video-copy">
+          <span class="eyebrow" style="color:#f2c074;">Travel film</span>
+          <h2>Watch the full journey</h2>
+          <p><%= featured.excerpt %></p>
+          <button class="btn btn-light js-play" data-video="<%= featured.youtube_url %>">▶ Play travel film</button>
+        </div>
+        <div class="video-frame" style="background-image:url('<%= featured.cover_image %>');">
+          <button class="play js-play" data-video="<%= featured.youtube_url %>" aria-label="Play video">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <span class="eyebrow" style="color:#f2c074;">Stay inspired</span>
+          <h2>New stories, routes and travel videos</h2>
+          <p>Subscribe to receive the newest destination stories and visual diaries.</p>
+        </div>
+        <form class="form" method="POST" action="/subscribe">
+          <input type="email" name="email" placeholder="Enter your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

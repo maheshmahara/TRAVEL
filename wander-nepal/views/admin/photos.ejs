@@ -1,0 +1,60 @@
+<%- include('partials/top', { pageTitle: 'Photos — ' + place.title, active: 'dashboard' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Photos</h1>
+    <p><%= place.title %> — <%= photos.length %> photo(s)</p>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="/admin/places/<%= place.id %>/edit" class="btn btn-outline">Edit place</a>
+    <a href="/admin" class="btn btn-outline">← Back</a>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Add photos</h2>
+  <form method="POST" action="/admin/places/<%= place.id %>/photos" enctype="multipart/form-data" class="form-grid">
+    <div class="field">
+      <label for="photos">Upload images <span class="hint">(select multiple, max 10 MB each)</span></label>
+      <input type="file" id="photos" name="photos" accept="image/*" multiple>
+    </div>
+    <div class="field">
+      <label for="photo_url">…or add by image URL</label>
+      <input type="url" id="photo_url" name="photo_url" placeholder="https://...">
+    </div>
+    <div class="field full">
+      <label for="caption">Caption <span class="hint">(applied to the photo(s) added now — you can edit each later)</span></label>
+      <input type="text" id="caption" name="caption" maxlength="200" placeholder="e.g. The first view after the road opened into the valley.">
+    </div>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Add photos</button>
+    </div>
+  </form>
+</div>
+
+<% if (photos.length) { %>
+<div class="panel">
+  <h2>Gallery</h2>
+  <div class="photo-grid">
+    <% photos.forEach(function(photo) { %>
+      <div class="photo-card">
+        <img src="<%= photo.url %>" alt="">
+        <div class="pc-body">
+          <form method="POST" action="/admin/photos/<%= photo.id %>/caption">
+            <textarea name="caption" placeholder="Write a caption…"><%= photo.caption %></textarea>
+            <div class="pc-actions">
+              <button type="submit" class="btn btn-outline btn-sm">Save caption</button>
+            </div>
+          </form>
+          <form method="POST" action="/admin/photos/<%= photo.id %>/delete"
+                onsubmit="return confirm('Delete this photo?');" style="margin-top:8px;">
+            <button type="submit" class="btn btn-danger btn-sm" style="width:100%;">Delete photo</button>
+          </form>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+<% } %>
+
+<%- include('partials/bottom') %>
