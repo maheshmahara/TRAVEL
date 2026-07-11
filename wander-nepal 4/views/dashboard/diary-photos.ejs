@@ -1,0 +1,74 @@
+<%- include('partials/top', { pageTitle: 'Photos — ' + diary.title, active: 'home' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Photos</h1>
+    <p>Step 3 — <%= diary.title %> (<%= photos.length %> photo<%= photos.length === 1 ? '' : 's' %>)</p>
+  </div>
+  <a href="/dashboard" class="btn btn-outline">← Back</a>
+</div>
+
+<%- include('partials/steps', { diary, step: 3 }) %>
+
+<div class="panel">
+  <h2>Add photos</h2>
+  <p style="color:var(--muted); margin-bottom:18px;">
+    Photos with GPS metadata are placed on the map automatically.
+    <% if (hasRoute) { %>Photos with timestamps are matched to your route.<% } %>
+    You can always set positions manually below.
+  </p>
+  <form method="POST" action="/dashboard/diaries/<%= diary.id %>/photos" enctype="multipart/form-data" class="form-grid">
+    <div class="field">
+      <label for="photos">Upload images <span class="hint">(select multiple, max 15 MB each)</span></label>
+      <input type="file" id="photos" name="photos" accept="image/*" multiple>
+    </div>
+    <div class="field">
+      <label for="photo_url">…or add by image URL</label>
+      <input type="url" id="photo_url" name="photo_url" placeholder="https://...">
+    </div>
+    <div class="field full">
+      <label for="caption">Caption <span class="hint">(applied to the photo(s) added now)</span></label>
+      <input type="text" id="caption" name="caption" maxlength="200">
+    </div>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Add photos</button>
+      <a href="/dashboard/diaries/<%= diary.id %>/details" class="btn btn-outline">Continue to details →</a>
+    </div>
+  </form>
+</div>
+
+<% if (photos.length) { %>
+<div class="panel">
+  <h2>Manage photos</h2>
+  <div class="photo-grid">
+    <% photos.forEach(function(photo) { %>
+      <div class="photo-card">
+        <img src="<%= photo.url %>" alt="">
+        <div class="pc-body">
+          <form method="POST" action="/dashboard/photos/<%= photo.id %>">
+            <textarea name="caption" placeholder="Write a caption…"><%= photo.caption %></textarea>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px;">
+              <input type="text" name="lat" placeholder="Latitude" value="<%= photo.lat !== null ? photo.lat : '' %>"
+                     style="padding:7px; border:1px solid var(--line); border-radius:8px; font-size:0.8rem;">
+              <input type="text" name="lng" placeholder="Longitude" value="<%= photo.lng !== null ? photo.lng : '' %>"
+                     style="padding:7px; border:1px solid var(--line); border-radius:8px; font-size:0.8rem;">
+            </div>
+            <% if (photo.lat !== null) { %>
+              <p style="font-size:0.72rem; color:var(--forest-2); font-weight:700; margin-top:4px;">📍 On the map</p>
+            <% } else { %>
+              <p style="font-size:0.72rem; color:var(--muted); margin-top:4px;">Not placed — add coordinates to show on the map</p>
+            <% } %>
+            <div class="pc-actions">
+              <button type="submit" name="action" value="save" class="btn btn-outline btn-sm">Save</button>
+              <button type="submit" name="action" value="delete" class="btn btn-danger btn-sm"
+                      onclick="return confirm('Delete this photo?');">Delete</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div>
+<% } %>
+
+<%- include('partials/bottom') %>

@@ -1,0 +1,51 @@
+<%- include('partials/header', { pageTitle: 'Travel Diaries' }) %>
+<main>
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <span class="eyebrow">Travel diaries</span>
+      <h2>Explore every journey</h2>
+      <p class="section-intro">Search by region, difficulty, duration, distance, elevation or author.</p>
+
+      <form class="filter-panel" method="GET" action="/diaries">
+        <div class="filter-grid">
+          <input class="wide" type="text" name="q" placeholder="Search trek name, region or author…" value="<%= query.q || '' %>">
+          <select name="region">
+            <option value="">All regions</option>
+            <% regions.forEach(function(r) { %>
+              <option value="<%= r %>" <%= query.region === r ? 'selected' : '' %>><%= r %></option>
+            <% }); %>
+          </select>
+          <select name="difficulty">
+            <option value="">Any difficulty</option>
+            <% ['Easy','Moderate','Hard','Extreme'].forEach(function(x) { %>
+              <option value="<%= x %>" <%= query.difficulty === x ? 'selected' : '' %>><%= x %></option>
+            <% }); %>
+          </select>
+          <select name="role">
+            <option value="">Any author</option>
+            <option value="guide" <%= query.role === 'guide' ? 'selected' : '' %>>✔ Licensed Guides</option>
+            <option value="local" <%= query.role === 'local' ? 'selected' : '' %>>📍 Local Contributors</option>
+          </select>
+          <input type="number" name="min_days" min="0" placeholder="Min days" value="<%= query.min_days || '' %>">
+          <input type="number" name="max_days" min="0" placeholder="Max days" value="<%= query.max_days || '' %>">
+          <input type="number" name="min_km" min="0" placeholder="Min km" value="<%= query.min_km || '' %>">
+          <input type="number" name="min_elev" min="0" placeholder="Min elevation (m)" value="<%= query.min_elev || '' %>">
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <a href="/diaries" class="btn btn-outline">Reset</a>
+        </div>
+      </form>
+
+      <div class="cards">
+        <% diaries.forEach(function(d) { %>
+          <%- include('partials/diary-card', { d }) %>
+        <% }); %>
+      </div>
+      <% if (diaries.length === 0) { %>
+        <p class="section-intro" style="margin-top:40px;">No diaries match those filters — try widening the search.</p>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

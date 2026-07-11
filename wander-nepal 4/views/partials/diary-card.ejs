@@ -1,0 +1,36 @@
+<article class="card">
+  <a href="/diary/<%= d.slug %>">
+    <div class="card-image">
+      <% if (d.cover_image) { %><img src="<%= d.cover_image %>" alt="<%= d.title %>" loading="lazy"><% } %>
+      <span class="tag"><%= d.difficulty %></span>
+    </div>
+    <div class="card-body">
+      <div class="card-meta"><%= d.region || 'Nepal' %></div>
+      <h3><%= d.title %></h3>
+      <p><%= d.excerpt %></p>
+      <div class="card-facts">
+        <% if (d.duration_days) { %><span>🗓 <%= d.duration_days %> day<%= d.duration_days > 1 ? 's' : '' %></span><% } %>
+        <% if (d.distance_km) { %><span>📏 <%= d.distance_km %> km</span><% } %>
+        <span>📷 <%= d.photo_count %> photos</span>
+        <span>🕐 <%= (d.created_at || '').slice(0, 10) %></span>
+      </div>
+      <div class="author-chip">
+        <% if (d.author_avatar) { %>
+          <img src="<%= d.author_avatar %>" alt="<%= d.author_name %>">
+        <% } else { %>
+          <div class="avatar-sm" style="display:grid;place-items:center;font-weight:800;color:var(--forest);"><%= d.author_name.charAt(0) %></div>
+        <% } %>
+        <div>
+          <div class="a-name"><%= d.author_name %></div>
+          <% if (d.author_role === 'guide') { %>
+            <span class="role-badge guide">✔ Licensed Guide</span>
+          <% } else if (d.author_role === 'local') { %>
+            <span class="role-badge local">📍 Local Contributor</span>
+          <% } else { %>
+            <span class="role-badge local">✦ Wander Nepal</span>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </a>
+</article>

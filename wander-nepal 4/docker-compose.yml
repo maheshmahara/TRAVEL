@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    container_name: wander-nepal
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # CHANGE THESE before going live (or use a .env file next to this compose file)
+      SESSION_SECRET: ${SESSION_SECRET:-please-change-this-long-random-string}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      PORT: 3000
+      DATA_DIR: /app/data
+    volumes:
+      # SQLite database — survives container rebuilds
+      - wander_data:/app/data
+      # Uploaded photos — survives container rebuilds
+      - wander_uploads:/app/public/uploads
+
+volumes:
+  wander_data:
+  wander_uploads:

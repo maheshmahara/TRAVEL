@@ -1,0 +1,58 @@
+<%- include('partials/top', { pageTitle: 'Dashboard', active: 'home' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Hi, <%= user.name.split(' ')[0] %> 👋</h1>
+    <p>Manage your travel diaries, routes and photos.</p>
+  </div>
+  <a href="/dashboard/diaries/new" class="btn btn-primary">➕ New travel diary</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><strong><%= stats.diaries %></strong><span>Diaries</span></div>
+  <div class="stat"><strong><%= stats.routes %></strong><span>Routes</span></div>
+  <div class="stat"><strong><%= stats.photos %></strong><span>Photos</span></div>
+  <% if (user.role === 'guide') { %>
+    <div class="stat"><strong><%= stats.bookings %></strong><span>Pending bookings</span></div>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h2>My travel diaries</h2>
+  <% if (diaries.length === 0) { %>
+    <p style="color:var(--muted);">Nothing here yet — share your first journey!</p>
+  <% } else { %>
+  <table>
+    <thead>
+      <tr><th>Cover</th><th>Title</th><th>Route</th><th>Photos</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% diaries.forEach(function(d) { %>
+        <tr>
+          <td><% if (d.cover_image) { %><img class="thumb" src="<%= d.cover_image %>" alt=""><% } else { %><div class="thumb"></div><% } %></td>
+          <td>
+            <strong><%= d.title %></strong><br>
+            <a href="/diary/<%= d.slug %>" target="_blank" style="font-size:0.78rem; color:var(--terracotta); font-weight:600;">/diary/<%= d.slug %></a>
+          </td>
+          <td><%= d.route_count ? '🗺 ' + d.distance_km + ' km' : '—' %></td>
+          <td><%= d.photo_count %></td>
+          <td><span class="badge <%= d.published ? 'on' : 'off' %>"><%= d.published ? 'Published' : 'Draft' %></span></td>
+          <td>
+            <div class="row-actions">
+              <a class="btn btn-outline btn-sm" href="/dashboard/diaries/<%= d.id %>/edit">Edit</a>
+              <a class="btn btn-outline btn-sm" href="/dashboard/diaries/<%= d.id %>/photos">Photos</a>
+              <a class="btn btn-outline btn-sm" href="/dashboard/diaries/<%= d.id %>/details">Publish</a>
+              <form method="POST" action="/dashboard/diaries/<%= d.id %>/delete"
+                    onsubmit="return confirm('Delete this diary and everything in it?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<%- include('partials/bottom') %>

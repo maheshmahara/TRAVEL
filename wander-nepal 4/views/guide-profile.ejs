@@ -1,0 +1,83 @@
+<%- include('partials/header', { pageTitle: guide.name + ' — Trekking Guide' }) %>
+<main>
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / <%= guide.name %></div>
+      <div class="profile-head">
+        <% if (guide.avatar) { %>
+          <img class="p-avatar" src="<%= guide.avatar %>" alt="<%= guide.name %>">
+        <% } else { %>
+          <div class="p-avatar" style="display:grid;place-items:center;font-size:3rem;font-weight:800;color:var(--forest);"><%= guide.name.charAt(0) %></div>
+        <% } %>
+        <div style="flex:1; min-width:260px;">
+          <h1><%= guide.name %></h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+            <% if (guide.verified) { %><span class="verified-badge">✔ Verified Guide</span><% } %>
+            <% if (guide.license_number) { %><span class="chip">License <%= guide.license_number %></span><% } %>
+            <% if (guide.region) { %><span class="chip">📍 <%= guide.region %></span><% } %>
+            <span class="chip">⭐ Reviews coming soon</span>
+          </div>
+          <% if (guide.bio) { %><p style="color:var(--muted); max-width:640px;"><%= guide.bio %></p><% } %>
+          <div class="contact-row">
+            <% if (guide.whatsapp) { %>
+              <a class="btn btn-whatsapp" href="https://wa.me/<%= guide.whatsapp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener">WhatsApp</a>
+            <% } %>
+            <% if (guide.phone) { %><a class="btn btn-outline" href="tel:<%= guide.phone %>">📞 <%= guide.phone %></a><% } %>
+            <% if (guide.email_public) { %><a class="btn btn-outline" href="mailto:<%= guide.email_public %>">✉ Email</a><% } %>
+            <% if (guide.facebook) { %><a class="btn btn-outline" href="<%= guide.facebook %>" target="_blank" rel="noopener">Facebook</a><% } %>
+            <% if (guide.instagram) { %><a class="btn btn-outline" href="<%= guide.instagram %>" target="_blank" rel="noopener">Instagram</a><% } %>
+            <% if (guide.youtube) { %><a class="btn btn-outline" href="<%= guide.youtube %>" target="_blank" rel="noopener">YouTube</a><% } %>
+          </div>
+        </div>
+        <div style="text-align:center; min-width:150px;">
+          <div class="price-tag" style="color:var(--terracotta);">$<%= guide.price_per_day %></div>
+          <div style="color:var(--muted); font-size:0.8rem; font-weight:700;">per day</div>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div class="pstat"><strong><%= stats.diaries %></strong><span>Travel diaries</span></div>
+        <div class="pstat"><strong><%= stats.routes %></strong><span>GPS routes</span></div>
+        <div class="pstat"><strong><%= stats.photos %></strong><span>Photos</span></div>
+        <div class="pstat"><strong><%= guide.years_experience %></strong><span>Years experience</span></div>
+      </div>
+
+      <div class="story-grid" style="align-items:start; gap:34px;">
+        <div>
+          <div class="detail-list" style="grid-template-columns:1fr 1fr;">
+            <div class="detail"><span>Languages</span><strong><%= guide.languages || '—' %></strong></div>
+            <div class="detail"><span>Specialties</span><strong><%= guide.specialties || '—' %></strong></div>
+            <div class="detail"><span>Member since</span><strong><%= (guide.joined || '').slice(0, 10) %></strong></div>
+            <div class="detail"><span>Average rating</span><strong>Coming soon</strong></div>
+          </div>
+        </div>
+        <div>
+          <% if (availability.length) { %>
+            <h3 style="font-family:'Playfair Display',serif; margin-bottom:12px;">Upcoming availability</h3>
+            <div class="detail-list" style="grid-template-columns:1fr;">
+              <% availability.forEach(function(a) { %>
+                <div class="detail"><span><%= a.start_date %> → <%= a.end_date %></span><strong><%= a.note || 'Available' %></strong></div>
+              <% }); %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <span class="eyebrow">Treks by <%= guide.name.split(' ')[0] %></span>
+      <h2>All travel diaries</h2>
+      <div class="cards">
+        <% diaries.forEach(function(d) { %>
+          <%- include('partials/diary-card', { d }) %>
+        <% }); %>
+      </div>
+      <% if (diaries.length === 0) { %>
+        <p class="section-intro" style="margin-top:30px;">No published diaries yet.</p>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

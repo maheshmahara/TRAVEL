@@ -1,0 +1,85 @@
+<%- include('partials/top', { pageTitle: diary ? 'Edit diary' : 'New diary', active: diary ? 'home' : 'new' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1><%= diary ? 'Edit travel diary' : 'New travel diary' %></h1>
+    <p>Step 1 — basic information about the journey.</p>
+  </div>
+  <a href="/dashboard" class="btn btn-outline">← Back</a>
+</div>
+
+<%- include('partials/steps', { diary, step: 1 }) %>
+
+<div class="panel">
+  <form method="POST"
+        action="<%= diary ? `/dashboard/diaries/${diary.id}/edit` : '/dashboard/diaries/new' %>"
+        enctype="multipart/form-data" class="form-grid">
+
+    <div class="field full">
+      <label for="title">Title *</label>
+      <input type="text" id="title" name="title" required maxlength="120"
+             value="<%= diary ? diary.title : '' %>" placeholder="e.g. Silence above the clouds — Manang trek">
+    </div>
+
+    <div class="field">
+      <label for="region">Region</label>
+      <input type="text" id="region" name="region" maxlength="80"
+             value="<%= diary ? diary.region : '' %>" placeholder="e.g. Annapurna Region">
+    </div>
+
+    <div class="field">
+      <label for="difficulty">Trek difficulty</label>
+      <select id="difficulty" name="difficulty">
+        <% ['Easy','Moderate','Hard','Extreme'].forEach(function(x) { %>
+          <option value="<%= x %>" <%= diary && diary.difficulty === x ? 'selected' : '' %>><%= x %></option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="duration_days">Duration (days)</label>
+      <input type="number" id="duration_days" name="duration_days" min="0"
+             value="<%= diary ? diary.duration_days : '' %>">
+    </div>
+
+    <div class="field">
+      <label for="best_season">Best season</label>
+      <input type="text" id="best_season" name="best_season" maxlength="60"
+             value="<%= diary ? diary.best_season : '' %>" placeholder="e.g. October to April">
+    </div>
+
+    <div class="field full">
+      <label for="excerpt">Short description <span class="hint">(shown on cards, 1–2 sentences)</span></label>
+      <input type="text" id="excerpt" name="excerpt" maxlength="200"
+             value="<%= diary ? diary.excerpt : '' %>">
+    </div>
+
+    <div class="field full">
+      <label for="story">Full story <span class="hint">(separate paragraphs with a blank line)</span></label>
+      <textarea id="story" name="story"><%= diary ? diary.story : '' %></textarea>
+    </div>
+
+    <div class="field">
+      <label for="cover_upload">Upload cover image</label>
+      <input type="file" id="cover_upload" name="cover_upload" accept="image/*">
+    </div>
+
+    <div class="field">
+      <label for="cover_image">…or cover image URL</label>
+      <input type="url" id="cover_image" name="cover_image"
+             value="<%= diary ? diary.cover_image : '' %>" placeholder="https://...">
+    </div>
+
+    <div class="field full">
+      <label for="youtube_url">YouTube video link <span class="hint">(optional — embedded automatically)</span></label>
+      <input type="url" id="youtube_url" name="youtube_url"
+             value="<%= diary ? diary.youtube_url : '' %>" placeholder="https://www.youtube.com/watch?v=...">
+    </div>
+
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary"><%= diary ? 'Save & continue to route →' : 'Create & continue to route →' %></button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

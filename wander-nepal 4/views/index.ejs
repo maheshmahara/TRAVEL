@@ -1,0 +1,151 @@
+<%- include('partials/header') %>
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker">Stories from licensed guides & local people</div>
+        <h1>Stories worth travelling for.</h1>
+        <p>
+          Discover remarkable places through real photographs, GPS routes, personal
+          experiences and the people who know these trails best.
+        </p>
+        <div class="hero-actions">
+          <a href="/diaries" class="btn btn-primary">Explore travel diaries</a>
+          <a href="/guides" class="btn btn-light">Find a licensed guide</a>
+        </div>
+      </div>
+      <% if (featured) { %>
+        <div class="hero-note">Featured journey • <%= featured.region || 'Nepal' %></div>
+      <% } %>
+    </div>
+  </section>
+
+  <div class="feature-strip">
+    <div class="container">
+      <div class="feature-panel">
+        <div class="feature-item">
+          <div class="feature-icon">🧭</div>
+          <div><strong><%= stats.diaries %> Travel Diaries</strong><span>Routes, maps and stories</span></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✔</div>
+          <div><strong><%= stats.guides %> Licensed Guides</strong><span>Verified, bookable, experienced</span></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📍</div>
+          <div><strong><%= stats.locals %> Local Contributors</strong><span>Hidden places from local people</span></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🗺</div>
+          <div><strong>GPX Routes</strong><span>Interactive maps & elevation</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="stories">
+    <div class="container">
+      <span class="eyebrow">Latest travel diaries</span>
+      <h2>Fresh from the trail</h2>
+      <p class="section-intro">
+        The newest journeys shared by our community of guides and local contributors.
+      </p>
+      <div class="cards">
+        <% diaries.forEach(function(d) { %>
+          <%- include('partials/diary-card', { d }) %>
+        <% }); %>
+        <% if (diaries.length === 0) { %>
+          <p class="section-intro">No stories yet — be the first to share one!</p>
+        <% } %>
+      </div>
+      <div style="margin-top:36px;">
+        <a href="/diaries" class="btn btn-outline">Browse all diaries →</a>
+      </div>
+    </div>
+  </section>
+
+  <% if (featured) { %>
+  <section class="section alt" id="featured">
+    <div class="container story-grid">
+      <div class="story-photo">
+        <% if (featured.cover_image) { %>
+          <img src="<%= featured.cover_image %>" alt="<%= featured.title %>">
+        <% } %>
+        <div class="story-badge">
+          <strong><%= featured.photo_count %></strong>
+          photos from this journey
+        </div>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Featured journey</span>
+        <h2><%= featured.title %></h2>
+        <p><%= featured.excerpt %></p>
+        <div class="detail-list">
+          <div class="detail"><span>Region</span><strong><%= featured.region || '—' %></strong></div>
+          <div class="detail"><span>Difficulty</span><strong><%= featured.difficulty %></strong></div>
+          <div class="detail"><span>Duration</span><strong><%= featured.duration_days ? featured.duration_days + ' days' : '—' %></strong></div>
+          <div class="detail"><span>By</span><strong><%= featured.author_name %><%= featured.author_role === 'guide' ? ' ✔' : '' %></strong></div>
+        </div>
+        <a class="btn btn-primary" href="/diary/<%= featured.slug %>">View full story</a>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section" id="gallery">
+    <div class="container">
+      <span class="eyebrow">Photo journal</span>
+      <h2>A gallery with meaningful captions</h2>
+      <p class="section-intro">
+        Every photograph carries a short story, place or memory from the community.
+      </p>
+      <div class="gallery">
+        <% galleryPhotos.forEach(function(photo) { %>
+          <figure>
+            <a href="/diary/<%= photo.diary_slug %>">
+              <img src="<%= photo.url %>" alt="<%= photo.caption || photo.diary_title %>" loading="lazy">
+              <% if (photo.caption) { %><figcaption><%= photo.caption %></figcaption><% } %>
+            </a>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="join">
+    <div class="container">
+      <div class="video-wrap">
+        <div class="video-copy">
+          <span class="eyebrow" style="color:#f2c074;">Join the community</span>
+          <h2>Are you a guide or a local?</h2>
+          <p>
+            Share your treks, upload GPX routes, publish your photos and let travellers
+            find you. Licensed guides get a verified profile and booking requests.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-light" href="/register">Create your profile</a>
+            <a class="btn btn-light" href="/guides">Meet our guides</a>
+          </div>
+        </div>
+        <div class="video-frame" style="background-image:url('https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=1400&q=85');"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <span class="eyebrow" style="color:#f2c074;">Stay inspired</span>
+          <h2>New stories, routes and travel videos</h2>
+          <p>Subscribe to receive the newest destination stories and visual diaries.</p>
+        </div>
+        <form class="form" method="POST" action="/subscribe">
+          <input type="email" name="email" placeholder="Enter your email address" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

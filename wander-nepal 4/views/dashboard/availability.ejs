@@ -1,0 +1,56 @@
+<%- include('partials/top', { pageTitle: 'Availability', active: 'availability' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Availability calendar</h1>
+    <p>Travellers see these dates on your profile and diaries.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Add an available period</h2>
+  <form method="POST" action="/dashboard/availability" class="form-grid">
+    <div class="field">
+      <label for="start_date">From</label>
+      <input type="date" id="start_date" name="start_date" required>
+    </div>
+    <div class="field">
+      <label for="end_date">To <span class="hint">(leave empty for a single day)</span></label>
+      <input type="date" id="end_date" name="end_date">
+    </div>
+    <div class="field full">
+      <label for="note">Note <span class="hint">(optional)</span></label>
+      <input type="text" id="note" name="note" maxlength="120" placeholder="e.g. Annapurna region only">
+    </div>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Add availability</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>My availability</h2>
+  <% if (ranges.length === 0) { %>
+    <p style="color:var(--muted);">No availability added yet.</p>
+  <% } else { %>
+  <table>
+    <thead><tr><th>From</th><th>To</th><th>Note</th><th></th></tr></thead>
+    <tbody>
+      <% ranges.forEach(function(r) { %>
+        <tr>
+          <td><strong><%= r.start_date %></strong></td>
+          <td><strong><%= r.end_date %></strong></td>
+          <td><%= r.note || '—' %></td>
+          <td>
+            <form method="POST" action="/dashboard/availability/<%= r.id %>/delete">
+              <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<%- include('partials/bottom') %>

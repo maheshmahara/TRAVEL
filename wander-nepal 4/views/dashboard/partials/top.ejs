@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Dashboard' %> — Wander Nepal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a href="/" class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <strong>Wander Nepal</strong>
+        <span><%= user.role === 'guide' ? 'Guide' : user.role === 'local' ? 'Contributor' : 'Member' %></span>
+      </div>
+    </a>
+    <a class="nav-item <%= (typeof active !== 'undefined' && active === 'home') ? 'active' : '' %>" href="/dashboard">🏠 Overview</a>
+    <a class="nav-item <%= (typeof active !== 'undefined' && active === 'profile') ? 'active' : '' %>" href="/dashboard/profile">👤 My profile</a>
+    <% if (user.role !== 'visitor') { %>
+      <a class="nav-item <%= (typeof active !== 'undefined' && active === 'new') ? 'active' : '' %>" href="/dashboard/diaries/new">➕ New diary</a>
+      <% if (user.role === 'guide') { %>
+        <a class="nav-item <%= (typeof active !== 'undefined' && active === 'availability') ? 'active' : '' %>" href="/dashboard/availability">🗓 Availability</a>
+        <a class="nav-item <%= (typeof active !== 'undefined' && active === 'bookings') ? 'active' : '' %>" href="/dashboard/bookings">📥 Booking requests</a>
+      <% } %>
+    <% } %>
+    <div class="spacer"></div>
+    <a class="nav-item" href="/" target="_blank">🌍 View website</a>
+    <a class="nav-item" href="/logout">🚪 Log out</a>
+  </aside>
+  <main class="admin-main">
+    <% if (flash) { %>
+      <div class="flash <%= flash.type %>"><%= flash.text %></div>
+    <% } %>

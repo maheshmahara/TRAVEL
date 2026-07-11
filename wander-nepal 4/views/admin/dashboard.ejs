@@ -1,0 +1,101 @@
+<%- include('partials/top', { pageTitle: 'Site Admin', active: 'dashboard' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Site administration</h1>
+    <p>Verify guides, moderate content and manage the community.</p>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><strong><%= stats.users %></strong><span>Users</span></div>
+  <div class="stat"><strong><%= stats.guides %></strong><span>Guides</span></div>
+  <div class="stat"><strong><%= stats.diaries %></strong><span>Diaries</span></div>
+</div>
+<div class="stats">
+  <div class="stat"><strong><%= stats.locals %></strong><span>Local contributors</span></div>
+  <div class="stat"><strong><%= stats.bookings %></strong><span>Booking requests</span></div>
+  <div class="stat"><strong><%= stats.subscribers %></strong><span>Subscribers</span></div>
+</div>
+
+<div class="panel">
+  <h2>Users</h2>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Role</th><th>License</th><th>Diaries</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% users.forEach(function(u) { %>
+        <tr>
+          <td><strong><%= u.name %></strong></td>
+          <td style="font-size:0.85rem;"><%= u.email %></td>
+          <td>
+            <span class="badge <%= u.role === 'guide' ? 'on' : u.role === 'admin' ? 'gold' : 'off' %>"><%= u.role %></span>
+            <% if (u.role === 'guide' && u.verified) { %><span class="badge on">✔ verified</span><% } %>
+          </td>
+          <td><%= u.license_number || '—' %></td>
+          <td><%= u.diary_count %></td>
+          <td>
+            <div class="row-actions">
+              <% if (u.role === 'guide') { %>
+                <form method="POST" action="/admin/guides/<%= u.id %>/verify">
+                  <button type="submit" class="btn btn-outline btn-sm"><%= u.verified ? 'Unverify' : '✔ Verify' %></button>
+                </form>
+                <a class="btn btn-outline btn-sm" href="/guides/<%= u.id %>" target="_blank">Profile</a>
+              <% } else if (u.role === 'local') { %>
+                <a class="btn btn-outline btn-sm" href="/locals/<%= u.id %>" target="_blank">Profile</a>
+              <% } %>
+              <% if (u.role !== 'admin') { %>
+                <form method="POST" action="/admin/users/<%= u.id %>/delete"
+                      onsubmit="return confirm('Delete this user and ALL their content?');">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Recent diaries</h2>
+  <table>
+    <thead><tr><th>Title</th><th>Author</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% diaries.forEach(function(d) { %>
+        <tr>
+          <td><a href="/diary/<%= d.slug %>" target="_blank" style="font-weight:700;"><%= d.title %></a></td>
+          <td><%= d.author_name %> <span class="badge <%= d.author_role === 'guide' ? 'on' : 'off' %>"><%= d.author_role %></span></td>
+          <td><span class="badge <%= d.published ? 'on' : 'off' %>"><%= d.published ? 'Published' : 'Hidden' %></span></td>
+          <td style="font-size:0.85rem;"><%= (d.created_at || '').slice(0, 10) %></td>
+          <td>
+            <form method="POST" action="/admin/diaries/<%= d.id %>/toggle">
+              <button type="submit" class="btn btn-outline btn-sm"><%= d.published ? 'Unpublish' : 'Publish' %></button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel">
+  <h2>Change password</h2>
+  <form method="POST" action="/admin/password" class="form-grid">
+    <div class="field">
+      <label for="current_password">Current password</label>
+      <input type="password" id="current_password" name="current_password" required autocomplete="current-password">
+    </div>
+    <div class="field">
+      <label for="new_password">New password <span class="hint">(minimum 8 characters)</span></label>
+      <input type="password" id="new_password" name="new_password" required minlength="8" autocomplete="new-password">
+    </div>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Update password</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

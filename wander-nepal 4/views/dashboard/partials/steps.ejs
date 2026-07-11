@@ -1,0 +1,14 @@
+<div style="display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap;">
+  <% [
+    { n: 1, label: 'Basic info', href: diary ? `/dashboard/diaries/${diary.id}/edit` : '#' },
+    { n: 2, label: 'Route', href: diary ? `/dashboard/diaries/${diary.id}/route` : '#' },
+    { n: 3, label: 'Photos', href: diary ? `/dashboard/diaries/${diary.id}/photos` : '#' },
+    { n: 4, label: 'Details & publish', href: diary ? `/dashboard/diaries/${diary.id}/details` : '#' }
+  ].forEach(function(s) { %>
+    <a href="<%= diary ? s.href : '#' %>"
+       class="badge <%= step === s.n ? 'on' : '' %>"
+       style="padding:8px 14px; font-size:0.8rem; <%= !diary && s.n > 1 ? 'opacity:0.45; pointer-events:none;' : '' %>">
+      <%= s.n %>. <%= s.label %>
+    </a>
+  <% }); %>
+</div>

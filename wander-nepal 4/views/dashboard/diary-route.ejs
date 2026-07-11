@@ -1,0 +1,52 @@
+<%- include('partials/top', { pageTitle: 'Route — ' + diary.title, active: 'home' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Upload route</h1>
+    <p>Step 2 — <%= diary.title %></p>
+  </div>
+  <a href="/dashboard" class="btn btn-outline">← Back</a>
+</div>
+
+<%- include('partials/steps', { diary, step: 2 }) %>
+
+<% if (route) { %>
+<div class="panel">
+  <h2>Current route</h2>
+  <table>
+    <thead><tr><th>File</th><th>Format</th><th>Distance</th><th>High point</th><th>Ascent</th><th>Timestamps</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong><%= route.original_name %></strong></td>
+        <td><%= route.format.toUpperCase() %></td>
+        <td><%= route.distance_km %> km</td>
+        <td><%= Math.round(route.elev_max) %> m</td>
+        <td><%= Math.round(route.elev_gain) %> m</td>
+        <td><%= route.has_times ? '✔ yes (photo auto-placement enabled)' : '—' %></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted); font-size:0.85rem; margin-top:12px;">Uploading a new file replaces this route.</p>
+</div>
+<% } %>
+
+<div class="panel">
+  <h2><%= route ? 'Replace route' : 'Upload GPX / KML / KMZ' %></h2>
+  <p style="color:var(--muted); margin-bottom:18px;">
+    The route is drawn on an interactive map with an elevation profile. Distance, high point
+    and total ascent are calculated automatically. If your file has timestamps, photos taken
+    during the trek can be placed on the map automatically.
+  </p>
+  <form method="POST" action="/dashboard/diaries/<%= diary.id %>/route" enctype="multipart/form-data" class="form-grid">
+    <div class="field full">
+      <label for="route_file">Route file <span class="hint">(.gpx, .kml or .kmz — max 25 MB)</span></label>
+      <input type="file" id="route_file" name="route_file" accept=".gpx,.kml,.kmz" required>
+    </div>
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Upload & continue →</button>
+      <a href="/dashboard/diaries/<%= diary.id %>/photos" class="btn btn-outline">Skip — no route for this story</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

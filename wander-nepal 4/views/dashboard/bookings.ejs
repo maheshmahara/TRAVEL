@@ -1,0 +1,63 @@
+<%- include('partials/top', { pageTitle: 'Booking requests', active: 'bookings' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Booking requests</h1>
+    <p>Travellers who want to trek with you.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <% if (bookings.length === 0) { %>
+    <p style="color:var(--muted);">No booking requests yet. They appear here when travellers press "Book Guide" on your diaries.</p>
+  <% } else { %>
+  <table>
+    <thead>
+      <tr><th>Traveller</th><th>Trek</th><th>Date / group</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% bookings.forEach(function(b) { %>
+        <tr>
+          <td>
+            <strong><%= b.name %></strong><br>
+            <a href="mailto:<%= b.email %>" style="font-size:0.8rem; color:var(--terracotta); font-weight:600;"><%= b.email %></a>
+            <% if (b.phone) { %><br><span style="font-size:0.8rem;"><%= b.phone %></span><% } %>
+          </td>
+          <td>
+            <% if (b.diary_slug) { %>
+              <a href="/diary/<%= b.diary_slug %>" target="_blank" style="font-weight:600;"><%= b.diary_title %></a>
+            <% } else { %>—<% } %>
+          </td>
+          <td>
+            <%= b.preferred_date || 'Flexible' %><br>
+            <span style="font-size:0.8rem; color:var(--muted);"><%= b.group_size %> people</span>
+          </td>
+          <td style="max-width:260px; font-size:0.85rem; color:var(--muted);"><%= b.message || '—' %></td>
+          <td>
+            <span class="badge <%= b.status === 'accepted' ? 'on' : b.status === 'declined' ? 'off' : 'gold' %>"><%= b.status %></span><br>
+            <span style="font-size:0.74rem; color:var(--muted);"><%= (b.created_at || '').slice(0, 10) %></span>
+          </td>
+          <td>
+            <div class="row-actions">
+              <% if (b.status !== 'accepted') { %>
+              <form method="POST" action="/dashboard/bookings/<%= b.id %>/status">
+                <input type="hidden" name="status" value="accepted">
+                <button type="submit" class="btn btn-outline btn-sm">Accept</button>
+              </form>
+              <% } %>
+              <% if (b.status !== 'declined') { %>
+              <form method="POST" action="/dashboard/bookings/<%= b.id %>/status">
+                <input type="hidden" name="status" value="declined">
+                <button type="submit" class="btn btn-danger btn-sm">Decline</button>
+              </form>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <% } %>
+</div>
+
+<%- include('partials/bottom') %>

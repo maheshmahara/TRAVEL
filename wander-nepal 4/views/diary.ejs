@@ -1,0 +1,292 @@
+<%- include('partials/header', { pageTitle: diary.title, metaDescription: diary.excerpt, useMap: Boolean(route) }) %>
+<main>
+  <section class="place-hero" style="background-image:url('<%= diary.cover_image %>');">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-kicker"><%= diary.difficulty %> • <%= diary.region || 'Nepal' %></div>
+        <h1><%= diary.title %></h1>
+        <div class="place-meta">
+          <% if (diary.duration_days) { %><span>🗓 <%= diary.duration_days %> days</span><% } %>
+          <% if (diary.distance_km) { %><span>📏 <%= diary.distance_km %> km</span><% } %>
+          <% if (diary.elevation_max) { %><span>⛰ <%= Math.round(diary.elevation_max) %> m high point</span><% } %>
+          <% if (diary.best_season) { %><span>🌤 <%= diary.best_season %></span><% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/diaries">Diaries</a> / <%= diary.title %></div>
+      <div class="story-grid">
+        <div class="story-body">
+          <span class="eyebrow">The story</span>
+          <% diary.story.split(/\n\s*\n/).forEach(function(para) { if (para.trim()) { %>
+            <p><%= para.trim() %></p>
+          <% } }); %>
+        </div>
+        <div>
+          <div class="author-chip" style="border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:0;">
+            <% if (diary.author_avatar) { %>
+              <img src="<%= diary.author_avatar %>" alt="<%= diary.author_name %>" style="width:54px;height:54px;">
+            <% } %>
+            <div>
+              <div class="a-name" style="font-size:1rem;"><%= diary.author_name %></div>
+              <% if (diary.author_role === 'guide') { %>
+                <span class="role-badge guide">✔ Licensed Guide</span>
+                <div style="margin-top:6px;"><a href="/guides/<%= diary.user_id %>" style="color:var(--terracotta);font-weight:700;font-size:0.84rem;">View guide profile →</a></div>
+              <% } else if (diary.author_role === 'local') { %>
+                <span class="role-badge local">📍 Local Contributor</span>
+                <div style="margin-top:6px;"><a href="/locals/<%= diary.user_id %>" style="color:var(--terracotta);font-weight:700;font-size:0.84rem;">View profile →</a></div>
+              <% } %>
+            </div>
+          </div>
+          <div class="detail-list" style="grid-template-columns:1fr;">
+            <div class="detail"><span>Region</span><strong><%= diary.region || '—' %></strong></div>
+            <div class="detail"><span>Difficulty</span><strong><%= diary.difficulty %></strong></div>
+            <% if (diary.best_season) { %>
+              <div class="detail"><span>Best season</span><strong><%= diary.best_season %></strong></div>
+            <% } %>
+            <% if (diary.elevation_gain) { %>
+              <div class="detail"><span>Total ascent</span><strong><%= Math.round(diary.elevation_gain) %> m</strong></div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (route) { %>
+  <section class="section alt" id="map">
+    <div class="container">
+      <span class="eyebrow">Route & map</span>
+      <h2>Follow the trail</h2>
+      <p class="section-intro">Interactive route with photo markers. Data from the author's <%= route.format.toUpperCase() %> file.</p>
+      <div id="trek-map" style="margin-top:34px;"
+           data-geojson-url="/api/diaries/<%= diary.id %>/route.geojson"
+           data-photos='<%- JSON.stringify(photos.filter(p => p.lat !== null && p.lng !== null).map(p => ({url: p.url, caption: p.caption, lat: p.lat, lng: p.lng}))) %>'></div>
+      <div class="elev-wrap">
+        <strong style="font-size:0.9rem;">Elevation profile</strong>
+        <canvas id="elev-canvas" height="160"></canvas>
+        <div class="route-facts">
+          <div>📏 <%= route.distance_km %> km <span>distance</span></div>
+          <div>⬆ <%= Math.round(route.elev_gain) %> m <span>ascent</span></div>
+          <div>⛰ <%= Math.round(route.elev_max) %> m <span>high point</span></div>
+          <div>⬇ <%= Math.round(route.elev_min) %> m <span>low point</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (itinerary.length) { %>
+  <section class="section" id="itinerary">
+    <div class="container">
+      <span class="eyebrow">Day by day</span>
+      <h2>Trek itinerary</h2>
+      <div class="timeline">
+        <% itinerary.forEach(function(day) { %>
+          <div class="t-item">
+            <h3><%= day.title %></h3>
+            <p><%= day.description %></p>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (photos.length) { %>
+  <section class="section <%= itinerary.length ? 'alt' : '' %>" id="gallery">
+    <div class="container">
+      <span class="eyebrow">Photo journal</span>
+      <h2>Photos from this journey</h2>
+      <div class="gallery <%= photos.length < 4 ? 'compact' : '' %>">
+        <% photos.forEach(function(photo) { %>
+          <figure>
+            <img src="<%= photo.url %>" alt="<%= photo.caption || diary.title %>" loading="lazy">
+            <% if (photo.caption) { %><figcaption><%= photo.caption %></figcaption><% } %>
+          </figure>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (embedUrl) { %>
+  <section class="section" id="video">
+    <div class="container">
+      <span class="eyebrow">Travel film</span>
+      <h2>Watch this journey</h2>
+      <div class="embed">
+        <iframe src="<%= embedUrl %>" title="<%= diary.title %> — travel video"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (diary.author_role === 'guide' && authorProfile) { %>
+  <!-- ======= Conditional contact: GUIDE ======= -->
+  <section class="section" id="contact-author">
+    <div class="container">
+      <div class="contact-author">
+        <span class="eyebrow" style="color:#f2c074;">Travel with the author</span>
+        <h2>Need a guide?</h2>
+        <p class="muted-light">
+          <%= diary.author_name %> is a licensed trekking guide<%= authorProfile.verified ? ' (verified ✔)' : '' %> and can lead this exact journey.
+        </p>
+        <div class="yn-buttons">
+          <button type="button" class="btn btn-light" id="guideYes">Yes, tell me more</button>
+          <button type="button" class="btn btn-light" id="guideNo" style="opacity:0.7;">No thanks</button>
+        </div>
+
+        <div class="guide-panel" id="guidePanel">
+          <div class="gp-grid">
+            <div>
+              <div class="gp-card" style="margin-bottom:20px;">
+                <div style="display:flex; gap:16px; align-items:center; margin-bottom:12px;">
+                  <% if (diary.author_avatar) { %>
+                    <img src="<%= diary.author_avatar %>" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;">
+                  <% } %>
+                  <div>
+                    <strong style="font-size:1.1rem;"><%= diary.author_name %></strong>
+                    <% if (authorProfile.verified) { %><div class="verified-badge" style="margin-top:4px;">✔ Verified Guide</div><% } %>
+                  </div>
+                </div>
+                <p>License: <strong><%= authorProfile.license_number || '—' %></strong></p>
+                <p>Experience: <strong><%= authorProfile.years_experience %> years</strong></p>
+                <p>Languages: <strong><%= authorProfile.languages || '—' %></strong></p>
+                <p>Specialties: <strong><%= authorProfile.specialties || '—' %></strong></p>
+                <div class="contact-row">
+                  <% if (authorProfile.whatsapp) { %>
+                    <a class="btn btn-whatsapp" href="https://wa.me/<%= authorProfile.whatsapp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener">WhatsApp</a>
+                  <% } %>
+                  <% if (authorProfile.phone) { %>
+                    <a class="btn btn-light" href="tel:<%= authorProfile.phone %>">📞 <%= authorProfile.phone %></a>
+                  <% } %>
+                  <% if (authorProfile.email_public) { %>
+                    <a class="btn btn-light" href="mailto:<%= authorProfile.email_public %>">✉ Email</a>
+                  <% } %>
+                </div>
+              </div>
+              <div class="gp-card">
+                <h3>Price & availability</h3>
+                <div class="price-tag">$<%= diary.price || authorProfile.price_per_day %><span style="font-size:0.9rem;color:rgba(255,255,255,0.7);"> / <%= diary.price ? 'trek' : 'day' %></span></div>
+                <% if (diary.max_group_size) { %><p>Max group size: <strong><%= diary.max_group_size %> people</strong></p><% } %>
+                <% if (diary.availability_note) { %><p><%= diary.availability_note %></p><% } %>
+                <% if (availability.length) { %>
+                  <p style="margin-top:10px;"><strong>Upcoming availability:</strong></p>
+                  <ul style="padding-left:18px;">
+                    <% availability.forEach(function(a) { %>
+                      <li><%= a.start_date %> → <%= a.end_date %><%= a.note ? ' — ' + a.note : '' %></li>
+                    <% }); %>
+                  </ul>
+                <% } %>
+              </div>
+            </div>
+            <div class="gp-card">
+              <h3>Book <%= diary.author_name.split(' ')[0] %> for this trek</h3>
+              <% if (itinerary.length) { %>
+                <p style="margin-bottom:10px;">Itinerary: <strong><%= itinerary.length %> days planned</strong> — see the day-by-day plan above.</p>
+              <% } %>
+              <form class="book-form" method="POST" action="/book/<%= diary.id %>">
+                <input type="text" name="name" placeholder="Your name *" required>
+                <input type="email" name="email" placeholder="Your email *" required>
+                <input type="tel" name="phone" placeholder="Phone / WhatsApp">
+                <input type="date" name="preferred_date" title="Preferred start date">
+                <input type="number" name="group_size" min="1" placeholder="Group size" value="2">
+                <textarea name="message" placeholder="Tell the guide about your plans…"></textarea>
+                <button type="submit" class="btn btn-primary full" style="background:var(--gold); color:#2b2417;">Book Guide</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } else if (diary.author_role === 'local' && authorProfile) { %>
+  <!-- ======= Conditional contact: LOCAL CONTRIBUTOR ======= -->
+  <section class="section" id="contact-author">
+    <div class="container">
+      <div class="contact-author">
+        <span class="eyebrow" style="color:#f2c074;">From a local</span>
+        <h2>Contact local contributor</h2>
+        <p class="muted-light">
+          <%= diary.author_name %> shared this story as a local contributor from <%= authorProfile.location || 'Nepal' %>.
+          Reach out for tips, directions and local recommendations.
+        </p>
+        <div class="gp-grid" style="margin-top:26px;">
+          <div class="gp-card">
+            <div style="display:flex; gap:16px; align-items:center; margin-bottom:12px;">
+              <% if (diary.author_avatar) { %>
+                <img src="<%= diary.author_avatar %>" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;">
+              <% } %>
+              <div>
+                <strong style="font-size:1.1rem;"><%= diary.author_name %></strong>
+                <div class="role-badge local" style="margin-top:4px;">📍 Local Contributor</div>
+              </div>
+            </div>
+            <p><%= authorProfile.bio %></p>
+          </div>
+          <div class="gp-card">
+            <h3>Get in touch</h3>
+            <div class="contact-row" style="flex-direction:column; align-items:stretch;">
+              <% if (authorProfile.phone) { %>
+                <a class="btn btn-light" href="tel:<%= authorProfile.phone %>">📞 <%= authorProfile.phone %></a>
+              <% } %>
+              <% if (authorProfile.whatsapp) { %>
+                <a class="btn btn-whatsapp" href="https://wa.me/<%= authorProfile.whatsapp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener">WhatsApp</a>
+              <% } %>
+              <% if (authorProfile.email_public) { %>
+                <a class="btn btn-light" href="mailto:<%= authorProfile.email_public %>?subject=About your story: <%= encodeURIComponent(diary.title) %>">✉ Message <%= diary.author_name.split(' ')[0] %></a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="section alt" id="comments">
+    <div class="container">
+      <span class="eyebrow">Comments</span>
+      <h2>Trail talk</h2>
+      <p class="section-intro">Comments are coming soon — travellers will be able to ask questions and share their own experience of this route.</p>
+    </div>
+  </section>
+
+  <% if (more.length) { %>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Keep exploring</span>
+      <h2>More journeys</h2>
+      <div class="cards">
+        <% more.forEach(function(d) { %>
+          <%- include('partials/diary-card', { d }) %>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+<% if (route) { %><script src="/js/trek-map.js"></script><% } %>
+<script>
+  (function () {
+    var yes = document.getElementById("guideYes");
+    var no = document.getElementById("guideNo");
+    var panel = document.getElementById("guidePanel");
+    if (yes && panel) {
+      yes.addEventListener("click", function () {
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if (no && panel) {
+      no.addEventListener("click", function () { panel.classList.remove("open"); });
+    }
+  })();
+</script>
+<%- include('partials/footer') %>

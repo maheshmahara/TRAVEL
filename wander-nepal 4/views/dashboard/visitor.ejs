@@ -1,0 +1,31 @@
+<%- include('partials/top', { pageTitle: 'Dashboard', active: 'home' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Welcome, <%= user.name.split(' ')[0] %>!</h1>
+    <p>You're registered as a traveller.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Explore the community</h2>
+  <p style="color:var(--muted); margin-bottom:18px;">
+    Browse travel diaries, find licensed guides and connect with local contributors.
+    Saved trips and notifications are coming soon.
+  </p>
+  <div class="row-actions">
+    <a href="/diaries" class="btn btn-primary">Browse diaries</a>
+    <a href="/guides" class="btn btn-outline">Find a guide</a>
+    <a href="/locals" class="btn btn-outline">Local contributors</a>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Want to share your own journeys?</h2>
+  <p style="color:var(--muted);">
+    Guide and local contributor accounts can publish diaries, routes and photos.
+    Contact the site admin to upgrade your account role.
+  </p>
+</div>
+
+<%- include('partials/bottom') %>

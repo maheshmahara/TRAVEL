@@ -1,0 +1,54 @@
+<%- include('../partials/header', { pageTitle: 'Join Wander Nepal' }) %>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Join the community</h1>
+    <p>Browse as a traveller, or share your journeys as a guide or local contributor.</p>
+    <% if (flash) { %><div class="auth-flash <%= flash.type %>"><%= flash.text %></div><% } %>
+    <form method="POST" action="/register">
+      <div class="field">
+        <label>I am a…</label>
+        <div class="role-pick">
+          <label><input type="radio" name="role" value="visitor" checked>
+            <span class="r-icon">🎒</span>Traveller</label>
+          <label><input type="radio" name="role" value="guide">
+            <span class="r-icon">✔</span>Licensed Guide</label>
+          <label><input type="radio" name="role" value="local">
+            <span class="r-icon">📍</span>Local Contributor</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" required maxlength="80">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="password">Password <span style="font-weight:400;color:var(--muted);">(min 8 characters)</span></label>
+        <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password">
+      </div>
+      <div class="field role-extra" id="guideExtra" style="display:none;">
+        <label for="license_number">Trekking guide license number</label>
+        <input type="text" id="license_number" name="license_number" placeholder="e.g. TRG-2071-1234">
+      </div>
+      <div class="field role-extra" id="localExtra" style="display:none;">
+        <label for="location">Your district / region</label>
+        <input type="text" id="location" name="location" placeholder="e.g. Palpa District">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Create account</button>
+    </form>
+    <p style="margin-top:18px; text-align:center; color:var(--muted); font-size:0.9rem;">
+      Already a member? <a href="/login" style="color:var(--terracotta); font-weight:700;">Log in</a>
+    </p>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('input[name="role"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      document.getElementById("guideExtra").style.display = this.value === "guide" ? "block" : "none";
+      document.getElementById("localExtra").style.display = this.value === "local" ? "block" : "none";
+    });
+  });
+</script>
+<%- include('../partials/footer') %>

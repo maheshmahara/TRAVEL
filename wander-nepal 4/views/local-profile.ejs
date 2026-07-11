@@ -1,0 +1,57 @@
+<%- include('partials/header', { pageTitle: local.name + ' — Local Contributor' }) %>
+<main>
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a> / <a href="/locals">Local Contributors</a> / <%= local.name %></div>
+      <div class="profile-head">
+        <% if (local.avatar) { %>
+          <img class="p-avatar" src="<%= local.avatar %>" alt="<%= local.name %>">
+        <% } else { %>
+          <div class="p-avatar" style="display:grid;place-items:center;font-size:3rem;font-weight:800;color:var(--forest);"><%= local.name.charAt(0) %></div>
+        <% } %>
+        <div style="flex:1; min-width:260px;">
+          <h1><%= local.name %></h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+            <span class="role-badge local">📍 Local Contributor</span>
+            <% if (local.location) { %><span class="chip">📍 <%= local.location %></span><% } %>
+          </div>
+          <% if (local.bio) { %><p style="color:var(--muted); max-width:640px;"><%= local.bio %></p><% } %>
+          <% if (local.interests) { %>
+            <div class="p-tags" style="justify-content:flex-start; margin-top:10px;">
+              <% local.interests.split(',').forEach(function(i) { if (i.trim()) { %>
+                <span class="chip"><%= i.trim() %></span>
+              <% } }); %>
+            </div>
+          <% } %>
+          <div class="contact-row">
+            <% if (local.whatsapp) { %>
+              <a class="btn btn-whatsapp" href="https://wa.me/<%= local.whatsapp.replace(/[^0-9]/g, '') %>" target="_blank" rel="noopener">WhatsApp</a>
+            <% } %>
+            <% if (local.phone) { %><a class="btn btn-outline" href="tel:<%= local.phone %>">📞 <%= local.phone %></a><% } %>
+            <% if (local.email_public) { %><a class="btn btn-outline" href="mailto:<%= local.email_public %>">✉ Message</a><% } %>
+          </div>
+        </div>
+        <div style="text-align:center; min-width:130px;">
+          <div class="price-tag" style="color:var(--terracotta);"><%= diaries.length %></div>
+          <div style="color:var(--muted); font-size:0.8rem; font-weight:700;">travel stories</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <span class="eyebrow">Stories by <%= local.name.split(' ')[0] %></span>
+      <h2>All travel stories</h2>
+      <div class="cards">
+        <% diaries.forEach(function(d) { %>
+          <%- include('partials/diary-card', { d }) %>
+        <% }); %>
+      </div>
+      <% if (diaries.length === 0) { %>
+        <p class="section-intro" style="margin-top:30px;">No published stories yet.</p>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

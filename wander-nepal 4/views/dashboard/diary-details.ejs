@@ -1,0 +1,62 @@
+<%- include('partials/top', { pageTitle: 'Publish — ' + diary.title, active: 'home' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>Details & publish</h1>
+    <p>Step 4 — <%= diary.title %></p>
+  </div>
+  <a href="/dashboard" class="btn btn-outline">← Back</a>
+</div>
+
+<%- include('partials/steps', { diary, step: 4 }) %>
+
+<div class="panel">
+  <form method="POST" action="/dashboard/diaries/<%= diary.id %>/details" class="form-grid">
+    <% if (user.role === 'guide') { %>
+      <div class="field">
+        <label for="price">Price for this trek (USD) <span class="hint">(0 = show your day rate)</span></label>
+        <input type="number" id="price" name="price" min="0" step="0.5" value="<%= diary.price %>">
+      </div>
+      <div class="field">
+        <label for="max_group_size">Maximum group size</label>
+        <input type="number" id="max_group_size" name="max_group_size" min="0" value="<%= diary.max_group_size %>">
+      </div>
+      <div class="field">
+        <label for="duration_days">Trek duration (days)</label>
+        <input type="number" id="duration_days" name="duration_days" min="0" value="<%= diary.duration_days %>">
+      </div>
+      <div class="field">
+        <label for="availability_note">Availability note</label>
+        <input type="text" id="availability_note" name="availability_note" maxlength="160"
+               value="<%= diary.availability_note %>" placeholder="e.g. Available Oct–Nov, book 2 weeks ahead">
+      </div>
+      <div class="field full">
+        <label for="itinerary">Trek itinerary <span class="hint">(one day per line — "Day title | description")</span></label>
+        <textarea id="itinerary" name="itinerary" style="min-height:200px;"
+          placeholder="Day 1: Kathmandu to Besisahar | Scenic drive along the Trishuli river.
+Day 2: Besisahar to Chame | Jeep track through waterfalls and villages."><%= itinerary.map(i => `${i.title} | ${i.description}`).join('\n') %></textarea>
+      </div>
+    <% } else { %>
+      <div class="field full">
+        <p style="color:var(--muted);">
+          Pricing, itinerary and booking options are only shown for licensed guide accounts.
+          Your story is ready to publish!
+        </p>
+      </div>
+    <% } %>
+
+    <div class="field full">
+      <label class="checkline">
+        <input type="checkbox" name="published" value="1" <%= diary.published ? 'checked' : '' %>>
+        Publish this diary (visible to everyone)
+      </label>
+    </div>
+
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Save & finish</button>
+      <a href="/diary/<%= diary.slug %>" target="_blank" class="btn btn-outline">Preview page</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

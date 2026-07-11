@@ -1,0 +1,117 @@
+<%- include('partials/top', { pageTitle: 'My profile', active: 'profile' }) %>
+
+<div class="admin-header">
+  <div>
+    <h1>My profile</h1>
+    <p>This is what travellers see on your public profile.</p>
+  </div>
+  <% if (user.role === 'guide') { %>
+    <a href="/guides/<%= user.id %>" target="_blank" class="btn btn-outline">View public profile</a>
+  <% } else if (user.role === 'local') { %>
+    <a href="/locals/<%= user.id %>" target="_blank" class="btn btn-outline">View public profile</a>
+  <% } %>
+</div>
+
+<div class="panel">
+  <form method="POST" action="/dashboard/profile" enctype="multipart/form-data" class="form-grid">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" value="<%= user.name %>" required maxlength="80">
+    </div>
+    <div class="field">
+      <label for="avatar">Profile photo <span class="hint">(jpg/png, max 15 MB)</span></label>
+      <input type="file" id="avatar" name="avatar" accept="image/*">
+    </div>
+
+    <% if (user.role === 'guide' && profile) { %>
+      <div class="field">
+        <label for="license_number">License number</label>
+        <input type="text" id="license_number" name="license_number" value="<%= profile.license_number %>">
+      </div>
+      <div class="field">
+        <label for="years_experience">Years of experience</label>
+        <input type="number" id="years_experience" name="years_experience" min="0" value="<%= profile.years_experience %>">
+      </div>
+      <div class="field">
+        <label for="languages">Languages <span class="hint">(comma separated)</span></label>
+        <input type="text" id="languages" name="languages" value="<%= profile.languages %>" placeholder="Nepali, English…">
+      </div>
+      <div class="field">
+        <label for="specialties">Trek specialties</label>
+        <input type="text" id="specialties" name="specialties" value="<%= profile.specialties %>" placeholder="Annapurna, high passes…">
+      </div>
+      <div class="field">
+        <label for="region">Home region</label>
+        <input type="text" id="region" name="region" value="<%= profile.region %>">
+      </div>
+      <div class="field">
+        <label for="price_per_day">Price per day (USD)</label>
+        <input type="number" id="price_per_day" name="price_per_day" min="0" step="0.5" value="<%= profile.price_per_day %>">
+      </div>
+      <div class="field full">
+        <label for="bio">Biography</label>
+        <textarea id="bio" name="bio" style="min-height:120px;"><%= profile.bio %></textarea>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone" value="<%= profile.phone %>">
+      </div>
+      <div class="field">
+        <label for="whatsapp">WhatsApp number</label>
+        <input type="text" id="whatsapp" name="whatsapp" value="<%= profile.whatsapp %>" placeholder="+9779800000000">
+      </div>
+      <div class="field">
+        <label for="email_public">Public contact email</label>
+        <input type="email" id="email_public" name="email_public" value="<%= profile.email_public %>">
+      </div>
+      <div class="field">
+        <label for="facebook">Facebook URL</label>
+        <input type="url" id="facebook" name="facebook" value="<%= profile.facebook %>">
+      </div>
+      <div class="field">
+        <label for="instagram">Instagram URL</label>
+        <input type="url" id="instagram" name="instagram" value="<%= profile.instagram %>">
+      </div>
+      <div class="field">
+        <label for="youtube">YouTube URL</label>
+        <input type="url" id="youtube" name="youtube" value="<%= profile.youtube %>">
+      </div>
+      <div class="field full">
+        <p style="color:var(--muted); font-size:0.85rem;">
+          Verification badge: <% if (profile.verified) { %><span class="badge on">✔ Verified</span><% } else { %><span class="badge off">Not yet verified</span> — the site admin reviews license numbers and verifies guides.<% } %>
+        </p>
+      </div>
+    <% } else if (user.role === 'local' && profile) { %>
+      <div class="field">
+        <label for="location">District / region</label>
+        <input type="text" id="location" name="location" value="<%= profile.location %>">
+      </div>
+      <div class="field">
+        <label for="interests">Interests <span class="hint">(comma separated)</span></label>
+        <input type="text" id="interests" name="interests" value="<%= profile.interests %>" placeholder="Food, festivals, viewpoints…">
+      </div>
+      <div class="field full">
+        <label for="bio">Short biography</label>
+        <textarea id="bio" name="bio" style="min-height:120px;"><%= profile.bio %></textarea>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone" value="<%= profile.phone %>">
+      </div>
+      <div class="field">
+        <label for="whatsapp">WhatsApp number</label>
+        <input type="text" id="whatsapp" name="whatsapp" value="<%= profile.whatsapp %>" placeholder="+9779800000000">
+      </div>
+      <div class="field">
+        <label for="email_public">Public contact email</label>
+        <input type="email" id="email_public" name="email_public" value="<%= profile.email_public %>">
+      </div>
+    <% } %>
+
+    <div class="full form-actions">
+      <button type="submit" class="btn btn-primary">Save profile</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/bottom') %>

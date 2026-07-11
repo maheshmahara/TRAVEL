@@ -1,0 +1,49 @@
+<%- include('partials/header', { pageTitle: 'Licensed Guides' }) %>
+<main>
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <span class="eyebrow">Guide directory</span>
+      <h2>Licensed trekking guides</h2>
+      <p class="section-intro">
+        Every guide has a profile with their license number, experience, specialties and
+        the travel diaries they have shared. Verified guides carry the ✔ badge.
+      </p>
+      <div class="people-grid">
+        <% guides.forEach(function(g) { %>
+          <div class="person-card">
+            <% if (g.avatar) { %>
+              <img class="p-avatar" src="<%= g.avatar %>" alt="<%= g.name %>">
+            <% } else { %>
+              <div class="p-avatar" style="display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--forest);"><%= g.name.charAt(0) %></div>
+            <% } %>
+            <h3><%= g.name %></h3>
+            <div class="p-meta">
+              <% if (g.license_number) { %>License <%= g.license_number %> • <% } %>
+              <%= g.years_experience %> yrs experience
+            </div>
+            <% if (g.verified) { %><div class="verified-badge">✔ Verified Guide</div><% } %>
+            <div class="p-tags">
+              <% if (g.region) { %><span class="chip">📍 <%= g.region %></span><% } %>
+              <% (g.languages || '').split(',').slice(0, 3).forEach(function(l) { if (l.trim()) { %>
+                <span class="chip"><%= l.trim() %></span>
+              <% } }); %>
+            </div>
+            <% if (g.specialties) { %>
+              <p style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;"><%= g.specialties %></p>
+            <% } %>
+            <div class="card-facts" style="justify-content:center; margin-bottom:16px;">
+              <span>🧭 <%= g.diary_count %> diaries</span>
+              <% if (g.price_per_day) { %><span>💵 $<%= g.price_per_day %>/day</span><% } %>
+              <span>⭐ New</span>
+            </div>
+            <a href="/guides/<%= g.user_id %>" class="btn btn-primary" style="width:100%;">View Profile</a>
+          </div>
+        <% }); %>
+      </div>
+      <% if (guides.length === 0) { %>
+        <p class="section-intro" style="margin-top:40px;">No guides registered yet. <a href="/register" style="color:var(--terracotta);font-weight:700;">Are you a guide?</a></p>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

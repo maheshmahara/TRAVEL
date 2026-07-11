@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'A community travel platform — stories, routes and licensed guides from Nepal.' %>" />
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — Wander Nepal' : 'Wander Nepal — Travel Stories & Visual Diaries' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <% if (typeof useMap !== 'undefined' && useMap) { %>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <% } %>
+</head>
+<body>
+<% if (flash) { %>
+  <div class="flash <%= flash.type %>" id="flashMsg"><%= flash.text %></div>
+<% } %>
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="brand">
+      <div class="brand-mark">✦</div>
+      <div>
+        <strong>Wander Nepal</strong>
+        <span>Travel Diaries</span>
+      </div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="/diaries">Diaries</a>
+      <a href="/guides">Guides</a>
+      <a href="/locals">Local Contributors</a>
+      <a href="/#contact">Contact</a>
+      <% if (user) { %>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin" class="btn btn-primary">Admin</a>
+        <% } else { %>
+          <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+        <% } %>
+        <a href="/logout">Log out</a>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/register" class="btn btn-primary">Join us</a>
+      <% } %>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+</header>

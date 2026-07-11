@@ -1,0 +1,14 @@
+<%- include('partials/header', { pageTitle: 'Page not found' }) %>
+<main>
+  <section class="section" style="padding-top:180px; min-height:70vh;">
+    <div class="container" style="text-align:center;">
+      <span class="eyebrow" style="justify-content:center;">Lost on the trail</span>
+      <h2><%= typeof message !== 'undefined' && message ? message : "This page wandered off the map." %></h2>
+      <p class="section-intro" style="margin:0 auto 30px;">
+        The page you are looking for does not exist or has been moved.
+      </p>
+      <a href="/" class="btn btn-primary">Back to the homepage</a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

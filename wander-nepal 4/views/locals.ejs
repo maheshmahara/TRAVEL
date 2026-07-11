@@ -1,0 +1,38 @@
+<%- include('partials/header', { pageTitle: 'Local Contributors' }) %>
+<main>
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <span class="eyebrow">Local contributors</span>
+      <h2>People who know these places best</h2>
+      <p class="section-intro">
+        Local contributors share hidden viewpoints, food, festivals, villages and honest
+        travel stories from their own home regions.
+      </p>
+      <div class="people-grid">
+        <% locals.forEach(function(l) { %>
+          <div class="person-card">
+            <% if (l.avatar) { %>
+              <img class="p-avatar" src="<%= l.avatar %>" alt="<%= l.name %>">
+            <% } else { %>
+              <div class="p-avatar" style="display:grid;place-items:center;font-size:2rem;font-weight:800;color:var(--forest);"><%= l.name.charAt(0) %></div>
+            <% } %>
+            <h3><%= l.name %></h3>
+            <div class="p-meta">📍 <%= l.location || 'Nepal' %></div>
+            <div class="role-badge local" style="margin-bottom:10px;">📍 Local Contributor</div>
+            <% if (l.bio) { %>
+              <p style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;"><%= l.bio.length > 120 ? l.bio.slice(0, 120) + '…' : l.bio %></p>
+            <% } %>
+            <div class="card-facts" style="justify-content:center; margin-bottom:16px;">
+              <span>🧭 <%= l.diary_count %> stories</span>
+            </div>
+            <a href="/locals/<%= l.user_id %>" class="btn btn-primary" style="width:100%;">View Profile</a>
+          </div>
+        <% }); %>
+      </div>
+      <% if (locals.length === 0) { %>
+        <p class="section-intro" style="margin-top:40px;">No local contributors yet. <a href="/register" style="color:var(--terracotta);font-weight:700;">Share your local knowledge!</a></p>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
